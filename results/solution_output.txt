@@ -1,0 +1,130 @@
+======================================================================
+  Marmara CAMPUS CLOUD NETWORK — MAXIMUM FLOW OPTIMIZATION REPORT
+======================================================================
+
+1. NETWORK OVERVIEW
+----------------------------------------
+   Total Nodes  : 12
+   Total Edges  : 17
+   Source Node  : MAIN_SERVER
+   Sink Node    : USER_SEGMENT
+   Algorithm    : Edmonds-Karp (BFS Ford-Fulkerson)
+
+2. MAXIMUM FLOW RESULT
+----------------------------------------
+   ✓ Maximum Throughput : 1000 Mbps
+   ✓ This is the highest possible data rate from the main
+     server to the end-user segment under current infrastructure.
+
+3. BOTTLENECK ANALYSIS (Saturated Links)
+----------------------------------------
+   ⚠ DIST_SWITCH_1 → DEPT_ENGINEERING
+     Capacity  : 250 Mbps
+     Flow      : 250 Mbps
+     Util.     : 100.0%
+     Link Type : ethernet
+
+   ⚠ DIST_SWITCH_1 → DEPT_LIBRARY
+     Capacity  : 100 Mbps
+     Flow      : 100 Mbps
+     Util.     : 100.0%
+     Link Type : ethernet
+
+   ⚠ DIST_SWITCH_2 → DEPT_MANAGEMENT
+     Capacity  : 200 Mbps
+     Flow      : 200 Mbps
+     Util.     : 100.0%
+     Link Type : ethernet
+
+   ⚠ DIST_SWITCH_4 → DEPT_DORMITORY
+     Capacity  : 400 Mbps
+     Flow      : 400 Mbps
+     Util.     : 100.0%
+     Link Type : ethernet
+
+   ⚠ DEPT_ENGINEERING → USER_SEGMENT
+     Capacity  : 250 Mbps
+     Flow      : 250 Mbps
+     Util.     : 100.0%
+     Link Type : ethernet
+
+   ⚠ DEPT_MANAGEMENT → USER_SEGMENT
+     Capacity  : 200 Mbps
+     Flow      : 200 Mbps
+     Util.     : 100.0%
+     Link Type : ethernet
+
+   ⚠ DEPT_LIBRARY → USER_SEGMENT
+     Capacity  : 150 Mbps
+     Flow      : 150 Mbps
+     Util.     : 100.0%
+     Link Type : wifi_backhaul
+
+   ⚠ DEPT_DORMITORY → USER_SEGMENT
+     Capacity  : 400 Mbps
+     Flow      : 400 Mbps
+     Util.     : 100.0%
+     Link Type : ethernet
+
+4. FULL EDGE FLOW BREAKDOWN
+----------------------------------------
+   Link                                              Flow   Capacity   Util%
+   --------------------------------------------- -------- ---------- -------
+   MAIN_SERVER → CORE_SWITCH_A                      550       1000    55.0%
+   MAIN_SERVER → CORE_SWITCH_B                      450        800    56.2%
+   CORE_SWITCH_A → DIST_SWITCH_1                    350        500    70.0%
+   CORE_SWITCH_A → DIST_SWITCH_2                    200        400    50.0%
+   CORE_SWITCH_A → CORE_SWITCH_B                      0        300     0.0%
+   CORE_SWITCH_B → DIST_SWITCH_2                      0        450     0.0%
+   CORE_SWITCH_B → DIST_SWITCH_3                     50        350    14.3%
+   CORE_SWITCH_B → DIST_SWITCH_4                    400        600    66.7%
+   DIST_SWITCH_1 → DEPT_ENGINEERING                 250        250   100.0% ← BOTTLENECK
+   DIST_SWITCH_1 → DEPT_LIBRARY                     100        100   100.0% ← BOTTLENECK
+   DIST_SWITCH_2 → DEPT_MANAGEMENT                  200        200   100.0% ← BOTTLENECK
+   DIST_SWITCH_3 → DEPT_LIBRARY                      50        150    33.3%
+   DIST_SWITCH_4 → DEPT_DORMITORY                   400        400   100.0% ← BOTTLENECK
+   DEPT_ENGINEERING → USER_SEGMENT                  250        250   100.0% ← BOTTLENECK
+   DEPT_MANAGEMENT → USER_SEGMENT                   200        200   100.0% ← BOTTLENECK
+   DEPT_LIBRARY → USER_SEGMENT                      150        150   100.0% ← BOTTLENECK
+   DEPT_DORMITORY → USER_SEGMENT                    400        400   100.0% ← BOTTLENECK
+
+5. MANAGERIAL INTERPRETATION & RECOMMENDATIONS
+----------------------------------------
+   Current maximum data throughput is 1000 Mbps.
+
+   KEY FINDINGS:
+   • 8 bottleneck link(s) detected. These links are fully
+     saturated and directly limit total network performance.
+
+   INVESTMENT PRIORITIES (in order of impact):
+   1. Upgrade 'DIST_SWITCH_1 → DEPT_ENGINEERING' (ethernet)
+      Current: 250 Mbps → Recommend: 500 Mbps
+   2. Upgrade 'DIST_SWITCH_1 → DEPT_LIBRARY' (ethernet)
+      Current: 100 Mbps → Recommend: 200 Mbps
+   3. Upgrade 'DIST_SWITCH_2 → DEPT_MANAGEMENT' (ethernet)
+      Current: 200 Mbps → Recommend: 400 Mbps
+   4. Upgrade 'DIST_SWITCH_4 → DEPT_DORMITORY' (ethernet)
+      Current: 400 Mbps → Recommend: 800 Mbps
+   5. Upgrade 'DEPT_ENGINEERING → USER_SEGMENT' (ethernet)
+      Current: 250 Mbps → Recommend: 500 Mbps
+   6. Upgrade 'DEPT_MANAGEMENT → USER_SEGMENT' (ethernet)
+      Current: 200 Mbps → Recommend: 400 Mbps
+   7. Upgrade 'DEPT_LIBRARY → USER_SEGMENT' (wifi_backhaul)
+      Current: 150 Mbps → Recommend: 300 Mbps
+   8. Upgrade 'DEPT_DORMITORY → USER_SEGMENT' (ethernet)
+      Current: 400 Mbps → Recommend: 800 Mbps
+
+   STRATEGIC RECOMMENDATIONS:
+   • During peak hours (exam periods, registration days),
+     the current infrastructure may cause service degradation.
+   • Upgrading identified bottleneck links will directly
+     increase the maximum flow and improve user experience.
+   • Consider deploying SD-WAN or traffic shaping policies
+     to prioritize critical academic services during congestion.
+   • The dormitory link (DIST_SWITCH_4 → DEPT_DORMITORY)
+     carries high load — separate residential traffic from
+     academic workloads using VLAN segmentation.
+
+======================================================================
+  END OF REPORT
+======================================================================

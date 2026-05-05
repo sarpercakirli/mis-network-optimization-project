@@ -1,0 +1,6 @@
+networkx==3.2.1
+matplotlib==3.8.2
+pandas==2.1.4
+numpy==1.26.3
+jupyter==1.0.0
+ipykernel==6.28.0
